@@ -213,7 +213,7 @@ h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:42px;margin-bot
 </div></div>
 
 <div class="lang hidden" id="lang"><button class="on" data-l="en">English</button><button data-l="hi" class="hi">हिंदी</button><button id="mute" aria-label="Toggle music" title="Music">♪</button></div>
-<audio id="bgm" src="theme.mp3" loop preload="auto"></audio>
+<audio id="bgm" src="theme.mp3" loop preload="none"></audio>
 
 <main class="phone hidden" id="app">
 
@@ -362,7 +362,8 @@ h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:42px;margin-bot
 /* loader + build decorative pearls */
 const NS='http://www.w3.org/2000/svg';
 const pe=document.getElementById('pearls');for(let i=0;i<8;i++)pe.appendChild(document.createElement('i'));
-const fontsReady=Promise.race([Promise.all(["16px 'Cormorant Garamond'","italic 16px 'Cormorant Garamond'","16px 'Pinyon Script'","16px 'Cinzel'","16px 'Tiro Devanagari Hindi'"].map(f=>document.fonts.load(f,'Anish Astha विवाह आपका स्वागत है'))),new Promise(r=>setTimeout(r,4000))]);
+const videoReady=fetch('opening-v3.mp4').then(r=>r.blob()).then(b=>{document.getElementById('film').src=URL.createObjectURL(b)}).catch(()=>{});
+const fontsReady=Promise.race([Promise.all([videoReady,...["16px 'Cormorant Garamond'","italic 16px 'Cormorant Garamond'","16px 'Pinyon Script'","16px 'Cinzel'","16px 'Tiro Devanagari Hindi'"].map(f=>document.fonts.load(f,'Anish Astha विवाह आपका स्वागत है'))]),new Promise(r=>setTimeout(r,8000))]);
 setTimeout(()=>fontsReady.then(()=>{const l=document.getElementById('loader');document.getElementById('cover').classList.remove('hidden');
   document.getElementById('app').classList.remove('hidden');l.style.opacity=0;setTimeout(()=>l.remove(),800)}),1800);
 
